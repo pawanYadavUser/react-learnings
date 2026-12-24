@@ -1710,3 +1710,57 @@ Execution:
 - Click button → render 4.
 React doesn't render continuously between clicks.
 
+but then even if i add empty dep arr
+still it should face this problem then as for the first time it calls api and set the state and then which leads to another useEffect run
+or since we add [] dep arr, it only runs now for change in dep arr and not for state change
+Exactly! You've understood it correctly. The empty dependency array [] tells React not to re-run the effect when state changes.
+
+Let's distinguish two independent things.
+
+1. Component rendering vs useEffect execution
+Consider:
+
+function FetchData() {
+    const [posts, setPosts] = useState([]);
+    console.log("Component rendered");
+    
+    useEffect(() => {
+        console.log("useEffect executed");
+        axios.get(url).then(res => {
+            setPosts(res.data);
+        });
+    }, []);
+
+    return <div>{posts.length}</div>;
+}
+
+2. What happens step by step?
+Initial render
+Component function executes.
+posts = [].
+
+useEffect is scheduled.
+useEffect executes
+
+Dependency array is [].
+
+API call happens.
+API response arrives
+setPosts(res.data) updates state.
+React schedules another render.
+
+Second render
+Component function executes again.
+posts now contains API data.
+React checks the effect dependencies.
+Empty dependency array means there are no dependencies that can change.
+Effect does NOT execute again.
+
+No infinite loop
+
+Compare all three scenarios
+useEffect	               State changes	      Effect executes again?
+No dependency array	      Yes	                                 Yes
+[]	                       Yes	                                 No
+[count]	                  Yes, count changes	                  Yes
+[count]	                  Yes, another state changes	          No
