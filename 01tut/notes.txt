@@ -459,8 +459,54 @@ interview questions:-
 3. control the server to respond only 5 apis in a minute.
 4. eventloop and its phases
 5. coding questions for nodejs and react js interview
+
+
 6. if i dont use setter method of useState hook, and update the component state  directly 
 will that work?
+Answer:- 
+const [count, setCount] = useState(0);
+
+What if you try:
+count = 10;
+
+6.1. You cannot directly reassign a state variable
+In JavaScript, const variables cannot be reassigned.
+So this will throw an error:
+count = 10;
+// TypeError: Assignment to constant variable.
+
+
+6.2. What if you use let instead?
+Even if you use a normal JavaScript variable:
+let count = 0;
+function Counter() {
+    count = count + 1;
+
+    return <h1>{count}</h1>;
+}
+
+Changing count does not tell React that it needs to re-render the component.
+React doesn't track arbitrary JavaScript variable assignments.
+
+6.3. Why does setCount work?
+setCount(10);
+
+When you call the setter:
+1. React receives the new state value.
+2. React schedules a re-render if the value has changed.
+3. React executes the component function again.
+4. The component receives the updated state.
+4. Important interview distinction
+Operation	Updates variable?	Triggers React render?
+count = 10	Yes, if reassignment is allowed	No
+setCount(10)	Updates React state	Yes, if changed
+ref.current = 10	Yes	No
+
+Remember: React state is not an ordinary variable. React manages its value between renders, and its setter informs React about state updates.
+
+
+
+
 7. if i dont pass any dependency list in useEffect hook or empty array , then what happen?
 
 5. useEffect Intro
