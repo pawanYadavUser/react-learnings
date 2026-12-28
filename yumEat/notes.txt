@@ -30,3 +30,45 @@ Where it Runs	On a server or local machine.	On a developer's machine (dev server
 Target Code	Backend APIs, server scripts, and tooling ecosystems.	HTML, CSS, client-side JS/TS, React, Vue, Svelte, etc.
 Dependencies	Self-contained environment.	Requires Node.js to be installed on your machine to execute.
 
+==================================================================================================================================
+
+tailwindcss notes!
+
+28-12-2026
+
+1. hidden !
+Hide on mobile, show on desktop. Combine hidden with a responsive breakpoint and a display utility (like md:block or lg:flex):html
+<div class="hidden md:block">Visible on medium screens and up</div>
+Use code with caution.
+
+2. Use translate-x-<number> or translate-x-<fraction> utilities like translate-x-4 and translate-x-1/4 to translate an element on the x-axis
+
+3. Use translate-y-<number> or translate-y-<fraction> utilities like translate-y-6 and translate-y-1/3 to translate an element on the y-axis
+
+4. Use the relative utility to position an element according to the normal flow of the document
+<div class="relative ...">
+  <p>Relative parent</p>
+  <div class="absolute bottom-0 left-0 ...">
+    <p>Absolute child</p>
+  </div>
+</div>
+With relatively position elements, any offsets are calculated relative to the element's normal position and the element will act as a position reference for absolutely positioned children.
+
+5. Use the absolute utility to position an element outside of the normal flow of the document, causing neighboring elements to act as if the element doesn't exist
+<div class="static ...">
+  <!-- Static parent -->
+  <div class="static ..."><p>Static child</p></div>
+  <div class="inline-block ..."><p>Static sibling</p></div>
+  <!-- Static parent -->
+  <div class="absolute ..."><p>Absolute child</p></div>
+  <div class="inline-block ..."><p>Static sibling</p></div>
+</div>
+With absolutely positioned elements, any offsets are calculated relative to the nearest parent that has a position other than static, and the element will act as a position reference for other absolutely positioned children.
+
+
+Feature	                  relative (position: relative)	                                    absolute (position: absolute)
+Document flow               Stays in normal flow; reserves its space	Removed from flow;          siblings ignore its space 
+Offset origin               Its own normal spot (top-*, left-*, etc.)	                         Nearest positioned ancestor (or initial containing block/viewport)
+Child reference             Yes—creates a positioning boundary for children	                   Yes—can also anchor nested positioned descendants
+Common use                  Wrapper for badges, menus, overlays, slight nudges	                Corner badges, dropdowns, close buttons, full-bleed backdrops
+
