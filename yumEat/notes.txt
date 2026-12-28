@@ -72,3 +72,73 @@ Offset origin               Its own normal spot (top-*, left-*, etc.)	          
 Child reference             Yes—creates a positioning boundary for children	                   Yes—can also anchor nested positioned descendants
 Common use                  Wrapper for badges, menus, overlays, slight nudges	                Corner badges, dropdowns, close buttons, full-bleed backdrops
 
+
+========================================================
+
+6. Featured.js
+
+1. relative – Establishes a positioning reference
+Suppose you add relative to your outer slider container:
+<div className="max-w-[1520px] h-[500px] w-full py-4 px-4 group relative">
+
+
+What does relative do?
+
+It establishes this element as the reference point for its absolutely positioned children.
+
+For example:
+<div className="relative w-full h-[500px]">
+
+  <div className="absolute top-5 left-5">
+    Previous Button
+  </div>
+
+</div>
+
+
+Here, the Previous Button will be positioned 5px from the top and 5px from the left of the parent.
+
+Important: relative does not move the parent from its normal position. It simply establishes a positioning context for its children.
+2. absolute – Positions an element relative to its nearest positioned ancestor
+Consider this:
+<div className="relative w-full h-[500px]">
+
+  <div className="absolute top-5 right-5">
+    Next Button
+  </div>
+
+</div>
+
+
+The Next Button is positioned at the top-right corner of the parent.
+
+absolute takes the element out of the normal document flow.
+
+That means:
+- It doesn't occupy its usual space in the layout.
+- Other elements behave as if it isn't occupying that space.
+- Its position is controlled using top, bottom, left, and right.
+What happens if you don't use relative?
+If the parent doesn't have relative, absolute looks for the nearest ancestor whose position is not static.
+
+If it cannot find one, it positions itself relative to the initial containing block (usually the viewport).
+
+This can cause your buttons to appear somewhere unexpected.
+3. group – Allows parent hover to control child elements
+This is slightly different from the other two.
+
+In your code:
+<div className="max-w-[1520px] h-[500px] w-full py-4 px-4 group">
+
+
+You have added group to the parent.
+
+Now look at your previous button:
+<div className="hidden group-hover:block absolute ...">
+
+
+Here is what happens:
+- hidden: Button is initially invisible.
+- group: Marks the parent as a group.
+- group-hover:block: When the parent is hovered, display the child as a block.
+So even if you hover over the image rather than directly over the button, the button becomes visible.
