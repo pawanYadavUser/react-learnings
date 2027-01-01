@@ -453,8 +453,54 @@ interview questions:-
 3. control the server to respond only 5 apis in a minute.
 4. eventloop and its phases
 5. coding questions for nodejs and react js interview
+
+
 6. if i dont use setter method of useState hook, and update the component state  directly 
 will that work?
+Answer:- 
+const [count, setCount] = useState(0);
+
+What if you try:
+count = 10;
+
+6.1. You cannot directly reassign a state variable
+In JavaScript, const variables cannot be reassigned.
+So this will throw an error:
+count = 10;
+// TypeError: Assignment to constant variable.
+
+
+6.2. What if you use let instead?
+Even if you use a normal JavaScript variable:
+let count = 0;
+function Counter() {
+    count = count + 1;
+
+    return <h1>{count}</h1>;
+}
+
+Changing count does not tell React that it needs to re-render the component.
+React doesn't track arbitrary JavaScript variable assignments.
+
+6.3. Why does setCount work?
+setCount(10);
+
+When you call the setter:
+1. React receives the new state value.
+2. React schedules a re-render if the value has changed.
+3. React executes the component function again.
+4. The component receives the updated state.
+4. Important interview distinction
+Operation	Updates variable?	Triggers React render?
+count = 10	Yes, if reassignment is allowed	No
+setCount(10)	Updates React state	Yes, if changed
+ref.current = 10	Yes	No
+
+Remember: React state is not an ordinary variable. React manages its value between renders, and its setter informs React about state updates.
+
+
+
+
 7. if i dont pass any dependency list in useEffect hook or empty array , then what happen?
 
 5. useEffect Intro
@@ -1675,3 +1721,86 @@ Here’s a summary of the mistakes in the Redux button section:
 - **Missed the React list `key`:** Each mapped button needs a stable `key`, such as `key={name}`.
 
 These are the issues we identified in the versions you shared.
+
+=================================================================================
+
+1. When does React render a component?
+There are three major triggers:
+1. Initial mount: React renders the component for the first time.
+2. State update: When you call a state setter like setCount().
+3. Parent re-render: When a parent re-renders, its child components generally re-render too (unless optimizations such as React.memo prevent it).
+For example:
+function Counter() {
+    const [count, setCount] = useState(0);
+
+    console.log("Component rendered");
+
+    return (
+        <button onClick={() => setCount(count + 1)}>
+            {count}
+        </button>
+    );
+}
+
+
+Execution:
+- Page loads → render 1.
+- Click button → render 2.
+- Click button → render 3.
+- Click button → render 4.
+React doesn't render continuously between clicks.
+
+but then even if i add empty dep arr
+still it should face this problem then as for the first time it calls api and set the state and then which leads to another useEffect run
+or since we add [] dep arr, it only runs now for change in dep arr and not for state change
+Exactly! You've understood it correctly. The empty dependency array [] tells React not to re-run the effect when state changes.
+
+Let's distinguish two independent things.
+
+1. Component rendering vs useEffect execution
+Consider:
+
+function FetchData() {
+    const [posts, setPosts] = useState([]);
+    console.log("Component rendered");
+    
+    useEffect(() => {
+        console.log("useEffect executed");
+        axios.get(url).then(res => {
+            setPosts(res.data);
+        });
+    }, []);
+
+    return <div>{posts.length}</div>;
+}
+
+2. What happens step by step?
+Initial render
+Component function executes.
+posts = [].
+
+useEffect is scheduled.
+useEffect executes
+
+Dependency array is [].
+
+API call happens.
+API response arrives
+setPosts(res.data) updates state.
+React schedules another render.
+
+Second render
+Component function executes again.
+posts now contains API data.
+React checks the effect dependencies.
+Empty dependency array means there are no dependencies that can change.
+Effect does NOT execute again.
+
+No infinite loop
+
+Compare all three scenarios
+useEffect	               State changes	      Effect executes again?
+No dependency array	      Yes	                                 Yes
+[]	                       Yes	                                 No
+[count]	                  Yes, count changes	                  Yes
+[count]	                  Yes, another state changes	          No
