@@ -142,3 +142,23 @@ Here is what happens:
 - group: Marks the parent as a group.
 - group-hover:block: When the parent is hovered, display the child as a block.
 So even if you hover over the image rather than directly over the button, the button becomes visible.
+
+============================================
+
+7. Delivery.js
+
+In a flex container:
+- items-center centers children across the cross axis. With the default flex-row, that’s vertical.
+- justify-center centers children along the main axis. With the default flex-row, that’s horizontal.
+So with flex items-center justify-center, your paragraph is centered both vertically and horizontally. If you change to flex-col, those directions switch.
+
+
+<div className="mw-[1520px] mx-auto grid md:grid-cols-2">
+This className applies several Tailwind CSS utilities:
+
+grid → Makes the <div> a CSS Grid container.
+md:grid-cols-2 → At the md breakpoint (768px and wider), the grid has 2 columns. Below 768px, it has one column by default.
+mx-auto → Adds automatic left and right margins, horizontally centering the element when it has a fixed or maximum width.
+
+
+button -> rounded-md
