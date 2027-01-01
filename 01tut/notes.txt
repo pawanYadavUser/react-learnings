@@ -285,7 +285,7 @@ Chapter 2:- App and JSX
     </div>
 
 
-======================================================================
+==============================================================================================================
 
 
 2/11/2025
@@ -313,32 +313,26 @@ Types of export:-
     have to use same name, given in component definition
     can use multiple values from the module
 
-
 Props:- 
 - are object containing values of the attributes of the tag
 - components are used to segment the UI into reusable separated node_modules
 - props can be injected from one parent component to another child component
 e.g., code example to show the component reusability with different props getting parsed.
 
-
 Props.children :-
 - to access children , use props.children
 - props present between <> & </> are children
 Note:- if using images inside your project , always locate them inside src folder
 
-
 Props immutability :-
 Editing props value inside a child component or within component definition not allowed
 
-
 1. function as props
-- reference a prop from child component, that is passed from parent component to it.
-- pass the same function to mulitple components
+- reference a prop from child component, that is passed from parent component to it!
+- pass the same function to mulitple components!
 - Interview questions!
-  pass arguments to functions being referenced from child component , present in
-  parent component.
+- pass arguments to functions being referenced from child component , present in parent component.
   use arrow notation
-
 
 2. React state(useState)
 is used for components whose values changes over time!
@@ -396,7 +390,7 @@ also to reduce the syntax for react.Fragement, u can use <> </> empty tags.
 also only one attribute can be passed to React.Fragment tag ie., key , 
 and which is also not allowed if u r using <></> for Fragments.
 
-
+=========================================================================================================
 
 SECTION 2  Hooks (ReactJs advanced topics)
 

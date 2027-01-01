@@ -68,3 +68,12 @@ Centered layout
 Horizontal space distribution
 Vertical alignment
 Internal spacing
+
+-----------------------------------------
+
+Code with harry - Tailwind CSS Tutorials in Hindi
+1/11/2026
+
+1. design landing page template!
+
+
